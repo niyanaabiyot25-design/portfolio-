@@ -1346,6 +1346,90 @@
     <!-- ==========================================
        11. JAVASCRIPT LOGIC
        ========================================== -->
-    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileToggleBtn = document.getElementById('mobile-toggle-btn');
+            const navbar = document.getElementById('navbar');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section');
+
+            // 1. Mobile Hamburger Toggle Menu
+            if (mobileToggleBtn && navbar) {
+                mobileToggleBtn.addEventListener('click', () => {
+                    navbar.classList.toggle('open');
+                    const svgPath = mobileToggleBtn.querySelector('svg path');
+                    if (navbar.classList.contains('open')) {
+                        // Change to 'X' close icon
+                        svgPath.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+                    } else {
+                        // Change back to hamburger (3 lines) icon
+                        svgPath.setAttribute('d', 'M4 6h16M4 12h16m-7 6h7');
+                    }
+                });
+            }
+
+            // 2. Close mobile menu when a nav link is clicked & manual active highlight
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navbar) {
+                        navbar.classList.remove('open');
+                    }
+                    if (mobileToggleBtn) {
+                        const svgPath = mobileToggleBtn.querySelector('svg path');
+                        svgPath.setAttribute('d', 'M4 6h16M4 12h16m-7 6h7');
+                    }
+                    
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                });
+            });
+
+            // 3. Scroll Spy: Automatically highlight active section links on scroll
+            window.addEventListener('scroll', () => {
+                let current = '';
+                const scrollPosition = window.scrollY + 160; // offset to match sticky header spacing
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    const id = section.getAttribute('id');
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                        current = id;
+                    }
+                });
+
+                if (current) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        const href = link.getAttribute('href');
+                        if (href && href.includes(current)) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+
+            // 4. Contact Form Submission toast trigger
+            const contactForm = document.getElementById('portfolio-contact-form');
+            const toast = document.getElementById('submit-toast');
+
+            if (contactForm && toast) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    // Show success toast notification
+                    toast.classList.add('show');
+                    
+                    // Reset inputs
+                    contactForm.reset();
+                    
+                    // Hide notification after 3 seconds
+                    setTimeout(() => {
+                        toast.classList.remove('show');
+                    }, 3000);
+                });
+            }
+        });
+    </script>
 </body>
 </html>
