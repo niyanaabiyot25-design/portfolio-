@@ -208,6 +208,10 @@
         .mobile-menu-btn svg {
             pointer-events: none; /* Prevents click issues on mobile */
         }
+        .mobile-menu-btn {
+    position: relative;
+    z-index: 1001;
+}
 
         /* ==========================================
            4. HERO SECTION
@@ -874,20 +878,20 @@
             }
 
             nav {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 70%;
-                height: 100vh;
-                background-color: #111827;
-                box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                z-index: 999;
-                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            }
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    height: 100vh;
+    background-color: #111827;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;   /* lower than header's 1000 — should already be fine */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
 
             nav.open {
                 right: 0;
